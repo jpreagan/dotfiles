@@ -37,6 +37,9 @@ set -gx PNPM_HOME $HOME/Library/pnpm
 if test -d $PNPM_HOME
     fish_add_path --path $PNPM_HOME
 end
+if test -d $PNPM_HOME/bin
+    fish_add_path --path $PNPM_HOME/bin
+end
 
 if test -d $HOME/.local/bin
     fish_add_path --path $HOME/.local/bin
