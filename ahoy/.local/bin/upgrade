@@ -1,38 +1,64 @@
 #!/bin/bash
 set -euo pipefail
 
+have() {
+  command -v "$1" >/dev/null || [[ -d "/Applications/$1" ]] || { echo "skipping $1: not installed"; return 1; }
+}
+
 # homebrew
-brew upgrade -y
+if have brew; then
+  brew upgrade -y
+fi
 
 # uv tools
-uv tool upgrade --all
+if have uv; then
+  uv tool upgrade --all
+fi
 
 # rust
-rustup update
-cargo install-update -a
+if have rustup; then
+  rustup update
+fi
+
+# cargo tools
+if have cargo-install-update; then
+  cargo install-update -a
+fi
 
 # npm
-npm update -g
+if have npm; then
+  npm update -g
+fi
 
-# sparkle cli
-"$HOME/.local/bin/upgrade-sparkle"
-
-# codex
-"$HOME/.local/bin/upgrade-chatgpt-desktop"
-open -g -a ChatGPT
+# codex, updated with the sparkle cli
+if have ChatGPT.app; then
+  "$HOME/.local/bin/upgrade-sparkle"
+  "$HOME/.local/bin/upgrade-chatgpt-desktop"
+  open -g -a ChatGPT
+fi
 
 # codex cli
-codex update
+if have codex; then
+  codex update
+fi
 
 # claude desktop
-"$HOME/.local/bin/upgrade-claude-desktop"
-open -g -a Claude
+if have Claude.app; then
+  "$HOME/.local/bin/upgrade-claude-desktop"
+  open -g -a Claude
+fi
 
 # claude code
-claude update
+if have claude; then
+  claude update
+fi
 
 # pi
-pi update --all
+if have pi; then
+  pi update --all
+fi
 
 # neovim
-"$HOME/.local/bin/upgrade-nvim"
+if have nvim; then
+  "$HOME/.local/bin/upgrade-nvim"
+fi
