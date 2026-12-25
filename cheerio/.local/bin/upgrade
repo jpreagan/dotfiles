@@ -4,9 +4,6 @@ set -euo pipefail
 # homebrew
 brew upgrade -y
 
-# google cloud cli
-gcloud components update
-
 # uv tools
 uv tool upgrade --all
 
@@ -31,9 +28,6 @@ codex update
 
 # claude code
 claude update
-
-# grok
-grok update
 
 # neovim
 "$HOME/.local/bin/upgrade-nvim"

@@ -38,16 +38,6 @@ if test -d $PNPM_HOME
     fish_add_path --path $PNPM_HOME
 end
 
-# OpenCode
-if test -d $HOME/.opencode/bin
-    fish_add_path --path $HOME/.opencode/bin
-end
-
-# LM Studio
-if test -d $HOME/.lmstudio/bin
-    fish_add_path --path $HOME/.lmstudio/bin
-end
-
 if test -d $HOME/.local/bin
     fish_add_path --path $HOME/.local/bin
 end
@@ -60,7 +50,3 @@ if status is-interactive
         starship init fish | source
     end
 end
-
-# >>> grok installer >>>
-fish_add_path $HOME/.grok/bin
-# <<< grok installer <<<

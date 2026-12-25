@@ -25,11 +25,6 @@ if test -f $HOME/.cargo/env.fish
     source $HOME/.cargo/env.fish
 end
 
-# OpenCode
-if test -d $HOME/.opencode/bin
-    fish_add_path --path $HOME/.opencode/bin
-end
-
 # Soar
 if test -d $HOME/.local/share/soar/bin
     fish_add_path --path $HOME/.local/share/soar/bin
@@ -47,7 +42,3 @@ if status is-interactive
         starship init fish | source
     end
 end
-
-# >>> grok installer >>>
-fish_add_path $HOME/.grok/bin
-# <<< grok installer <<<

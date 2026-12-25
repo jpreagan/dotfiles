@@ -36,8 +36,5 @@ codex update
 # claude code
 claude update
 
-# grok
-grok update
-
 # neovim
 "$HOME/.local/bin/upgrade-nvim"
